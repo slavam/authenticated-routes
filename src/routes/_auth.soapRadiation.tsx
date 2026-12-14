@@ -2,6 +2,7 @@ import { useState } from 'react'
 import classnames from 'classnames'
 import { createFileRoute } from '@tanstack/react-router'
 import Select from 'react-select'
+import type { StylesConfig } from 'react-select'
 import { Spinner } from '../components/Spinner'
 import { stations } from '../utils/synopticDictionaries'
 import { useSoapRadiation } from '../utils/soapRadiation'
@@ -14,7 +15,53 @@ export const Route = createFileRoute('/_auth/soapRadiation')({
   component: SoapRadiationRoute,
 })
 
+type StationOption = {
+  label: string
+  value: string
+}
 function SoapRadiationRoute() {
+  const selectStyles: StylesConfig<StationOption, false> = {
+    // Стили для самого поля выбора
+    control: (base, state) => ({
+      ...base,
+      backgroundColor: '#fff', // Или ваш цвет фона
+      borderColor: state.isFocused ? '#80bdff' : '#ced4da', // Цвет рамки
+      boxShadow: state.isFocused ? '0 0 0 0.2rem rgba(0,123,255,.25)' : 'none',
+      '&:hover': {
+        borderColor: '#80bdff',
+      },
+    }),
+    // Стили для выпадающего меню
+    menu: (base) => ({
+      ...base,
+      backgroundColor: '#fff',
+      zIndex: 9999, // Чтобы меню не перекрывалось другими элементами
+    }),
+    // Стили для обычных опций (текст)
+    option: (base, state) => ({
+      ...base,
+      color: '#212529', // Тёмный текст, чтобы было видно на белом фоне
+      backgroundColor: state.isSelected
+        ? '#0d6efd' // Синий фон для выбранной опции
+        : state.isFocused
+          ? '#e9ecef' // Светло-серый фон при наведении
+          : '#fff',   // Белый фон по умолчанию
+      '&:active': {
+        backgroundColor: '#0d6efd',
+        color: '#fff',
+      },
+    }),
+    // Стиль для текста выбранного значения в поле
+    singleValue: (base) => ({
+      ...base,
+      color: '#212529',
+    }),
+    // Стиль для плейсхолдера
+    placeholder: (base) => ({
+      ...base,
+      color: '#6c757d',
+    }),
+  }
   const [station, setStation] = useState(stations[1])
   const [date1, setDate1] = useState(
     new Date().toISOString().substring(0, 11) + '00:00'
@@ -87,6 +134,7 @@ function SoapRadiationRoute() {
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium text-foreground/80">Станция</span>
             <Select
+              styles={selectStyles}
               value={station}
               onChange={(val) => setStation(val!)}
               options={stations}

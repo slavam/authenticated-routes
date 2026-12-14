@@ -153,6 +153,8 @@ export function RadiationSummary({
   observations: SoapRadiationObservation[]
 }) {
   const numRecords = observations.length
+  const minRadiation = observations.reduce((min, obs) => Math.min(min, Number(obs.value)), 99.9)
+  const maxRadiation = observations.reduce((max, obs) => Math.max(max, Number(obs.value)), 0.0)
   const avgRadiation =
     numRecords > 0
       ? observations.reduce((acc, o) => acc + Number(o.value), 0) / numRecords
@@ -160,10 +162,14 @@ export function RadiationSummary({
 
   return (
     <div className="flex flex-wrap items-center gap-3 text-base text-foreground">
-      <span className="font-medium">Найденные записи</span>
+      <span className="font-medium">Всего записей</span>
       <Badge bg="secondary">{numRecords}</Badge>
       <span className="font-medium">Среднее</span>
       <Badge bg="secondary">{avgRadiation.toFixed(2)}</Badge>
+      <span className="font-medium">Минимум</span>
+      <Badge bg="secondary">{minRadiation.toFixed(2)}</Badge>
+      <span className="font-medium">Максимум</span>
+      <Badge bg="secondary">{maxRadiation.toFixed(2)}</Badge>
     </div>
   )
 }

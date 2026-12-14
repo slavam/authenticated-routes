@@ -82,7 +82,7 @@ function AuthLayout() {
             to="/soapRadiation"
             className="hover:underline data-[status='active']:font-semibold"
           >
-            Радиация (SOAP)
+            Радиация
           </Link>
         </li>
         {/* <li>
