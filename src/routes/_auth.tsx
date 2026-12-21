@@ -85,6 +85,14 @@ function AuthLayout() {
             Радиация
           </Link>
         </li>
+        <li>
+          <Link
+            to="/forecast"
+            className="hover:underline data-[status='active']:font-semibold"
+          >
+            Прогноз на 3 дня
+          </Link>
+        </li>
         {/* <li>
           <Link
             to="/avgTemperature"

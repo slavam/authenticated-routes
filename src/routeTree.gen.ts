@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthCurrentWeatherRouteImport } from './routes/_auth.currentWeather'
 import { Route as AuthDashboardRouteImport } from './routes/_auth.dashboard'
+import { Route as AuthForecastRouteImport } from './routes/_auth.forecast'
 import { Route as AuthInvoicesRouteImport } from './routes/_auth.invoices'
 import { Route as AuthMeasurementsRouteImport } from './routes/_auth.measurements'
 import { Route as AuthSoapRadiationRouteImport } from './routes/_auth.soapRadiation'
@@ -45,6 +46,11 @@ const AuthCurrentWeatherRoute = AuthCurrentWeatherRouteImport.update({
 const AuthDashboardRoute = AuthDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthForecastRoute = AuthForecastRouteImport.update({
+  id: '/forecast',
+  path: '/forecast',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthInvoicesRoute = AuthInvoicesRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/currentWeather': typeof AuthCurrentWeatherRoute
   '/dashboard': typeof AuthDashboardRoute
+  '/forecast': typeof AuthForecastRoute
   '/invoices': typeof AuthInvoicesRouteWithChildren
   '/measurements': typeof AuthMeasurementsRoute
   '/soapRadiation': typeof AuthSoapRadiationRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/currentWeather': typeof AuthCurrentWeatherRoute
   '/dashboard': typeof AuthDashboardRoute
+  '/forecast': typeof AuthForecastRoute
   '/measurements': typeof AuthMeasurementsRoute
   '/soapRadiation': typeof AuthSoapRadiationRoute
   '/invoices/$invoiceId': typeof AuthInvoicesInvoiceIdRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_auth/currentWeather': typeof AuthCurrentWeatherRoute
   '/_auth/dashboard': typeof AuthDashboardRoute
+  '/_auth/forecast': typeof AuthForecastRoute
   '/_auth/invoices': typeof AuthInvoicesRouteWithChildren
   '/_auth/measurements': typeof AuthMeasurementsRoute
   '/_auth/soapRadiation': typeof AuthSoapRadiationRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/currentWeather'
     | '/dashboard'
+    | '/forecast'
     | '/invoices'
     | '/measurements'
     | '/soapRadiation'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/currentWeather'
     | '/dashboard'
+    | '/forecast'
     | '/measurements'
     | '/soapRadiation'
     | '/invoices/$invoiceId'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/_auth/currentWeather'
     | '/_auth/dashboard'
+    | '/_auth/forecast'
     | '/_auth/invoices'
     | '/_auth/measurements'
     | '/_auth/soapRadiation'
@@ -215,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthDashboardRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/forecast': {
+      id: '/_auth/forecast'
+      path: '/forecast'
+      fullPath: '/forecast'
+      preLoaderRoute: typeof AuthForecastRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/invoices': {
@@ -305,6 +324,7 @@ const AuthStationsRouteWithChildren = AuthStationsRoute._addFileChildren(
 interface AuthRouteChildren {
   AuthCurrentWeatherRoute: typeof AuthCurrentWeatherRoute
   AuthDashboardRoute: typeof AuthDashboardRoute
+  AuthForecastRoute: typeof AuthForecastRoute
   AuthInvoicesRoute: typeof AuthInvoicesRouteWithChildren
   AuthMeasurementsRoute: typeof AuthMeasurementsRoute
   AuthSoapRadiationRoute: typeof AuthSoapRadiationRoute
@@ -315,6 +335,7 @@ interface AuthRouteChildren {
 const AuthRouteChildren: AuthRouteChildren = {
   AuthCurrentWeatherRoute: AuthCurrentWeatherRoute,
   AuthDashboardRoute: AuthDashboardRoute,
+  AuthForecastRoute: AuthForecastRoute,
   AuthInvoicesRoute: AuthInvoicesRouteWithChildren,
   AuthMeasurementsRoute: AuthMeasurementsRoute,
   AuthSoapRadiationRoute: AuthSoapRadiationRoute,
