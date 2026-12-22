@@ -234,6 +234,31 @@ export function ForecastTable({
         sortingFn: (a, b) => a.original.temp_c - b.original.temp_c,
       }),
       // ... остальные колонки без изменений
+      columnHelper.accessor('wind_ms', {
+        header: 'Ветер м/с',
+        cell: (info) => info.getValue(),
+        sortingFn: (a, b) => Number(a.original.wind_ms) - Number(b.original.wind_ms),
+      }),
+      columnHelper.accessor('wind_degree', {
+        header: 'Направление &deg;',
+        cell: (info) => info.getValue(),
+      }),
+      columnHelper.accessor('precip_mm', {
+        header: 'Осадки мм',
+        cell: (info) => info.getValue(),
+      }),
+      columnHelper.accessor('cloud', {
+        header: 'Облачность %',
+        cell: (info) => info.getValue(),
+      }),
+      columnHelper.accessor('humidity', {
+        header: 'Влажность %',
+        cell: (info) => info.getValue(),
+      }),
+      columnHelper.accessor('pressure_mb', {
+        header: 'Давление mb',
+        cell: (info) => info.getValue(),
+      }),
     ],
     [iDay]
   )
