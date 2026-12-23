@@ -105,14 +105,14 @@ export function ForecastSummary({
 
   return (
     <div className="flex flex-wrap items-center gap-3 text-base text-foreground">
-      <span className="font-medium">Макс. t&deg;C</span>
-      <Badge bg="secondary">{max.toFixed(1)}</Badge>
-      <span className="font-medium">Мин. t&deg;C</span>
-      <Badge bg="secondary">{min.toFixed(1)}</Badge>
-      <span className="font-medium">Средняя t&deg;C</span>
-      <Badge bg="secondary">{avg.toFixed(1)}</Badge>
-      <span className="font-medium">Макс. ветер м/с</span>
-      <Badge bg="secondary">{formatWind(maxWind)}</Badge>
+      <span className="font-medium">Макс.</span>
+      <Badge bg="secondary">{max.toFixed(1)}&deg;C;</Badge>
+      <span className="font-medium">Мин.</span>
+      <Badge bg="secondary">{min.toFixed(1)}&deg;C;</Badge>
+      <span className="font-medium">Средняя</span>
+      <Badge bg="secondary">{avg.toFixed(1)}&deg;C;</Badge>
+      <span className="font-medium">Макс. ветер</span>
+      <Badge bg="secondary">{formatWind(maxWind)}м/с</Badge>
     </div>
   )
 }

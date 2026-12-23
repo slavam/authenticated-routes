@@ -120,9 +120,8 @@ export const formatWind = (kph: number) => ((kph * 1000) / 3600).toFixed(1)
 
 // ---------- Запросы ----------
 async function fetchForecast(): Promise<ForecastResponse> {
-  const apiKey = process.env.WEATHER_API_KEY
-  const url = `http://api.weatherapi.com/v1/forecast.json?key=2ca6be9004a34fcbadf72634241608&q=id:2495932&days=3`
-  // const url = new URL('http://10.54.1.11:8083/observations/forecast') // ← поменяйте на реальный эндпоинт
+  const apiKey = import.meta.env.VITE_WEATHER_API_KEY
+  const url = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=id:2495932&days=3`
   const res = await fetch(url.toString())
   if (!res.ok) {
     throw new Error(`Failed to load forecast: ${res.status}`)
@@ -149,14 +148,11 @@ async function fetchTodayTempDonetsk(): Promise<RealTempPoint[]> {
 //   }
 //   return res.json()
 export async function fetchWeatherForecast3() {
-  const apiKey = process.env.WEATHER_API_KEY
+  const apiKey = import.meta.env.VITE_WEATHER_API_KEY
   const query = `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=id:2495932&days=3`
-  // revalidatePath('/dashboard/forecast')
-  // // revalidatePath(path)
   try {
     let data = await fetch(query)
     return Array.isArray(data) ? data : []
-    // return await data.json()
   } catch (error) {
     console.error('WeatherAPI Error:', error);
   }
